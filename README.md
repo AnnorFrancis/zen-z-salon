@@ -5,6 +5,12 @@ Presentation build for Zen-Z Salon for Him & Her, Labone, Accra. "Where Style Me
 Cloned from the TCS (The Classic Sculpt) concept: the same design, structure, animation and flows, rebranded with
 Zen-Z's own details, menu, hours and photographs.
 
+## Live
+
+Website: https://annorfrancis.github.io/zen-z-salon/
+
+Studio: https://annorfrancis.github.io/zen-z-salon/admin/
+
 ## Run
 
 Requires Node.js 20+. No runtime dependencies.
