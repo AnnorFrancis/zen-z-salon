@@ -63,14 +63,16 @@ The second artist, "Beauty therapist", and every client, sale and stock record a
   booking reference and last 4 phone digits), `review.html` (4–5 stars go to Google, 1–3 come to the salon privately).
 - Eight Google landing pages, one per service category (`*-labone-accra.html`), with structured data.
 
-**Studio** (`admin/`, 9 original screens + 22 new ones, each opening with a one-line "What this does")
-- Run the day: Today's brief, Sell now (till with part payments), Stylist's day, Client screen.
+**Studio** (`admin/`, the original workspace + 21 new screens, each opening with a one-line "What this does")
+- Your workspace: Checkout now handles booked visits and walk-ins in one place (part payments, gift cards, online deposits taken off, client saved automatically). Services lets the owner change prices or add a service and publish them to the website.
+- Run the day: Today's brief, Stylist's day, Client screen.
 - Money: Balances, Cash drawer, Expenses, Online deposits, Gift cards, Invoices.
 - Clients & growth: Client insights, Smart rebooking, Messages (with an AI draft button), Zen-Z Circle, Review booster,
   Concierge inbox.
 - Reach & competition: Client radar, Competitor watch, Google search, Website editor.
 - Stock & records: Suppliers, Activity log.
-- Deep links work: `admin/#giftcards`, `admin/#radar`, and so on.
+- Every online booking and every checkout adds the client to the client book (matched by phone, then email, then name).
+- Deep links work: `admin/#checkout`, `admin/#giftcards`, `admin/#radar`, and so on.
 
 ## Files
 

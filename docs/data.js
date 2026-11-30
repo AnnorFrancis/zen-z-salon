@@ -1,4 +1,4 @@
-import {resetExtras} from './extras.js';
+import {resetExtras,slice} from './extras.js';
 export const services = [];
 const categoryGroups={'Haircuts & Styling':'Hair','Colour & Treatments':'Hair','Brows & Lashes':'Beauty','Nails':'Beauty','Make-up & Bridal':'Beauty','Threading & Waxing':'Wellness','Facials & Skin':'Wellness','Massage & Body':'Wellness'};
 services.push(...[
@@ -48,6 +48,12 @@ services.push(...[
   {"id":"Z804","name":"Bridal Services","category":"Make-up & Bridal","price":1500,"minutes":180},
   {"id":"Z805","name":"Bridal Package","category":"Make-up & Bridal","price":3500,"minutes":240}
 ].map(s=>({...s,description:s.category,category:categoryGroups[s.category]})));
+const BASE_MENU=services.map(s=>({...s}));
+/** Rebuild the live menu from the original plus the studio's published changes (Services screen → Publish). */
+export function applyMenu(){let m={prices:{},added:[]};try{m=slice('menu');}catch{}const prices=m.prices||{};services.length=0;services.push(...BASE_MENU.map(s=>Number.isFinite(prices[s.id])?{...s,price:prices[s.id]}:{...s}),...(m.added||[]).map(s=>({...s,description:s.category,category:categoryGroups[s.category]||'Beauty'})));}
+applyMenu();
+export const categoryOf=s=>s.description;
+export const MENU_CATEGORIES=Object.keys(categoryGroups);
 export const money=n=>'GH₵ '+Number(n).toLocaleString('en-GH',{maximumFractionDigits:0});
 export const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Accra',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 export const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -84,4 +90,8 @@ export function seed(){const base=today(),next=new Date(base+'T12:00:00Z');if(ne
 export function load(){try{let d=JSON.parse(localStorage.getItem(key));if(d&&Array.isArray(d.appointments)&&Array.isArray(d.clients)&&Array.isArray(d.inventory))return d;}catch{}return seed();}
 export function save(d){try{localStorage.setItem(key,JSON.stringify(d));window.dispatchEvent(new Event('zenz-update'));return true;}catch{throw new Error('Browser storage is unavailable. Enable local storage to save this demo.');}}
 export function reset(){save(seed());resetExtras();}
-export function addBooking(a){const d=load();const s=services.find(x=>x.id===a.service);if(!s)throw new Error('Please select a service.');validateTime(a.date,a.time,s.minutes);const start=t=>Number(t.slice(0,2))*60+Number(t.slice(3));let staff=a.staff||'Kajal';if(d.appointments.some(x=>x.date===a.date&&x.staff===staff&&x.status!=='Cancelled'&&start(a.time)<start(x.time)+(services.find(s=>s.id===x.service)?.minutes||60)&&start(a.time)+s.minutes>start(x.time)))throw new Error('That time is already booked. Please choose another time or artist.');const entry={...a,staff,id:'ZZ-'+Date.now().toString().slice(-7),status:'Requested',price:s.price,paid:false};d.appointments.push(entry);if(!d.clients.some(c=>c.name.toLowerCase()===a.name.toLowerCase()))d.clients.push({id:'C'+Date.now(),name:a.name,phone:a.phone||'Not provided',note:a.notes||''});save(d);return entry;}
+const digits=v=>String(v||'').replace(/\D/g,'');
+const missing=v=>!v||/^(not provided|demo contact)$/i.test(String(v).trim());
+/** Add a client to the book, or update the matching one. Matches phone first, then email, then name. Mutates d. */
+export function upsertClient(d,{name,phone='',email='',note=''}){name=String(name||'').trim();if(!name)return null;const p=digits(phone),e=String(email||'').trim().toLowerCase();let c=(p.length>=9&&d.clients.find(x=>digits(x.phone).endsWith(p.slice(-9))))||(e&&d.clients.find(x=>String(x.email||'').toLowerCase()===e))||d.clients.find(x=>x.name.toLowerCase()===name.toLowerCase());if(c){if(p&&missing(c.phone))c.phone=String(phone).trim();if(e&&!c.email)c.email=e;if(note&&!c.note)c.note=note;return c;}c={id:'C'+Date.now()+Math.floor(Math.random()*100),name,phone:p?String(phone).trim():'Not provided',email:e,note};d.clients.push(c);return c;}
+export function addBooking(a){const d=load();const s=services.find(x=>x.id===a.service);if(!s)throw new Error('Please select a service.');validateTime(a.date,a.time,s.minutes);const start=t=>Number(t.slice(0,2))*60+Number(t.slice(3));let staff=a.staff||'Kajal';if(d.appointments.some(x=>x.date===a.date&&x.staff===staff&&x.status!=='Cancelled'&&start(a.time)<start(x.time)+(services.find(s=>s.id===x.service)?.minutes||60)&&start(a.time)+s.minutes>start(x.time)))throw new Error('That time is already booked. Please choose another time or artist.');const entry={...a,staff,id:'ZZ-'+Date.now().toString().slice(-7),status:'Requested',price:s.price,paid:false};d.appointments.push(entry);upsertClient(d,{name:a.name,phone:a.phone,email:a.email,note:a.notes||''});save(d);return entry;}

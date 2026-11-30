@@ -64,7 +64,7 @@ export default {
       + `<div class="fx-grid two" style="align-items:start">${bill ? screen(bill) : empty('No bills to show yet.')}`
       + `<div class="fx-card"><h3>How it works at the desk</h3>${list.length ? select : ''}`
       + `<p>1. Pick the client’s bill and turn the tablet round.</p><p>2. They check it, see any deposit taken off, and pay by Mobile Money or card.</p><p>3. The screen thanks them and asks for a Google review while they are still smiling.</p>`
-      + `<p class="fx-muted">Preview only: no money is taken and no records change. Real payments are recorded in Balances or the till.</p></div></div>`;
+      + `<p class="fx-muted">This screen shows the client their bill. The payment itself is saved at Checkout.</p></div></div>`;
   },
 
   bind(root, rerender) {

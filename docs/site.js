@@ -68,7 +68,7 @@ function showSuccess(list){const line=b=>`${list.length>1?b.name+': ':''}${b.id}
   $('#booking-form').hidden=true;$('#booking-success').hidden=false;renderDeposit(list);
   document.dispatchEvent(new CustomEvent('zenz:booked',{detail:{bookings:list.map(b=>({id:b.id,name:b.name,service:findService(b.service)?.name||b.service,date:b.date,time:b.time}))}}));}
 $('#booking-form').addEventListener('submit',e=>{e.preventDefault();const error=$('#booking-error');error.textContent='';const data=Object.fromEntries(new FormData(e.target)),text=v=>String(v??'').trim();
-  const first={service:data.service,date:data.date,time:data.time,name:text(data.name),phone:text(data.phone),notes:text(data.notes),staff:'Kajal'};
+  const first={service:data.service,date:data.date,time:data.time,name:text(data.name),phone:text(data.phone),email:text(data.email),notes:text(data.notes),staff:'Kajal'};
   if(!first.name){error.textContent='Please enter a name.';return;}
   const second=duo?.checked?{service:data.service2,date:data.date,time:data.time,name:text(data.guest2),phone:first.phone,notes:`Him & Her visit with ${first.name}.`,staff:'Beauty therapist'}:null;
   if(second&&!second.name){error.textContent='Please enter the second guest’s name.';guest2?.focus();return;}

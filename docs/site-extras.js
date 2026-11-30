@@ -304,3 +304,23 @@ if (heroBar && 'IntersectionObserver' in window)
 // Same tab (extras.js event) and other tabs, such as the studio's website editor (storage event).
 window.addEventListener(EVENT, renderBanner);
 window.addEventListener('storage', e => { if (!e.key || e.key === 'zenz-extras-v1') renderBanner(); });
+
+// ---------- Prices follow the studio's published menu (Services screen → Publish) ----------
+// The home page's signature cards and category cards are written into the HTML; refresh them from the live menu.
+(function syncMenuOnPage() {
+  const CATEGORIES = ['Haircuts & Styling', 'Colour & Treatments', 'Brows & Lashes', 'Threading & Waxing', 'Facials & Skin', 'Nails', 'Massage & Body', 'Make-up & Bridal'];
+  document.querySelectorAll('.sig-card [data-service]').forEach(button => {
+    const s = services.find(x => x.id === button.dataset.service), price = button.closest('.sig-foot')?.querySelector('strong');
+    if (s && price) price.innerHTML = `<small>from</small>${money(s.price)}`;
+  });
+  document.querySelectorAll('a[href^="services.html#cat-"]').forEach(link => {
+    const list = services.filter(s => s.description === CATEGORIES[Number(link.getAttribute('href').split('#cat-')[1])]);
+    const count = link.querySelector('.cat-count');
+    if (count && list.length) count.textContent = `${list.length} services · from ${money(Math.min(...list.map(s => s.price)))}`;
+  });
+  // "All 45 services" style totals.
+  const walker = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (/\b(All )?\d+ services (across|↗)|^All \d+ services/.test(node.textContent.trim())) node.textContent = node.textContent.replace(/\d+(?= services)/, String(services.length));
+  }
+})();

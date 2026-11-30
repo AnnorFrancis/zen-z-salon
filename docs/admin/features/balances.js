@@ -7,7 +7,8 @@ import { page, stats, stat, panel, table, pill, btn, waBtn, money, esc, load, sa
 function owing() {
   const rows = [];
   for (const s of slice('sales')) if (s.paid < s.total) rows.push({ key: 'sale:' + s.id, who: s.client, what: s.items.map(i => i.name).join(', '), date: s.at.slice(0, 10), due: s.total - s.paid, source: 'Desk sale' });
-  for (const a of load().appointments) if (a.status === 'Completed' && !a.paid) rows.push({ key: 'visit:' + a.id, who: a.name, what: 'Visit ' + a.id, date: a.date, due: a.price, source: 'Visit' });
+  // A visit checked out with a part payment owes through its linked sale (a.saleId), so it is counted once, above.
+  for (const a of load().appointments) if (a.status === 'Completed' && !a.paid && !a.saleId) rows.push({ key: 'visit:' + a.id, who: a.name, what: 'Visit ' + a.id, date: a.date, due: a.price, source: 'Visit' });
   for (const i of slice('invoices')) if (i.status !== 'Paid') rows.push({ key: 'invoice:' + i.id, who: i.to, what: i.for, date: i.due, due: i.lines.reduce((n, l) => n + l.qty * l.price, 0), source: 'Invoice ' + i.id });
   return rows.sort((a, b) => b.due - a.due);
 }
@@ -17,7 +18,12 @@ function applyPayment(key, paid, method) {
   const [type, id] = key.split(':');
   if (type === 'sale') {
     const sales = slice('sales'); const s = sales.find(x => x.id === id); if (!s) return false;
-    s.paid = Math.min(s.total, s.paid + paid); s.method = method; setSlice('sales', sales); return true;
+    s.paid = Math.min(s.total, s.paid + paid); s.method = method; setSlice('sales', sales);
+    if (s.paid >= s.total && s.appointmentId) { // settling the sale settles the booked visit it came from
+      const d = load(), a = d.appointments.find(x => x.id === s.appointmentId);
+      if (a && !a.paid) { a.paid = true; a.payment = method; save(d); }
+    }
+    return true;
   }
   if (type === 'visit') {
     const d = load(); const a = d.appointments.find(x => x.id === id); if (!a) return false;
@@ -40,11 +46,11 @@ export default {
       + stats([
         stat('Total owed', money(total), list.length + ' open balances', '◔'),
         stat('Largest balance', money(list[0]?.due || 0), list[0] ? esc(list[0].who) : 'No balances', '↑'),
-        stat('From desk sales', money(list.filter(r => r.source === 'Desk sale').reduce((n, r) => n + r.due, 0)), 'Part payments at the till', '⊞'),
+        stat('From checkout', money(list.filter(r => r.source === 'Desk sale').reduce((n, r) => n + r.due, 0)), 'Part payments at checkout', '▣'),
         stat('From invoices', money(list.filter(r => r.source.startsWith('Invoice')).reduce((n, r) => n + r.due, 0)), 'Bridal and corporate work', '▧'),
       ])
       + panel('Open balances', table(['CLIENT', 'FOR', 'DATE', 'FROM', 'OWES', 'ACTIONS'], list.map(r => [
-        `<span class="fx-who">${avatar(r.who)}<strong>${esc(r.who)}</strong></span>`, esc(r.what), dateLabel(r.date), pill(r.source, 'requested'),
+        `<span class="fx-who">${avatar(r.who)}<strong>${esc(r.who)}</strong></span>`, esc(r.what), dateLabel(r.date), pill(r.source === 'Desk sale' ? 'Checkout' : r.source, 'requested'),
         `<strong>${money(r.due)}</strong>`,
         `<span class="fx-actions">${btn('Record payment', 'pay', `data-key="${r.key}" data-due="${r.due}"`)}${waBtn(`Hello ${r.who.split(' ')[0]}, a gentle reminder from Zen-Z: ${money(r.due)} is still open for ${r.what}. You can pay by Mobile Money or at your next visit. Thank you!`, '', 'Remind ↗')}</span>`,
       ]), 'Nobody owes anything. Lovely.'), { sub: 'Largest first' });

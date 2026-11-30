@@ -68,3 +68,8 @@
 .fx-help { display: grid; gap: 12px; margin: 14px 0 18px; }
 .fx-help p { margin: 0; padding: 12px 14px; border-radius: 12px; background: #f9f4f6; font-size: 14.5px; line-height: 1.55; }
 .fx-help strong { color: #553349; font-weight: 600; }
+
+/* Services screen: inline price inputs */
+.admin-body .fx-price { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+.admin-body .fx-price input { width: 120px; min-height: 40px; }
+.admin-body .fx-price input[aria-invalid="true"] { border-color: #a13d4f; }

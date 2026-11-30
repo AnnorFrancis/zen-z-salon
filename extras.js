@@ -37,8 +37,8 @@ export const uid = prefix => `${prefix}-${Date.now().toString(36).slice(-4).toUp
 export const dayFromToday = n => { const d = new Date(); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 function readAll() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
-function writeAll(all) {
-  try { localStorage.setItem(KEY, JSON.stringify(all)); window.dispatchEvent(new Event(EVENT)); return true; }
+function writeAll(all, notify = true) {
+  try { localStorage.setItem(KEY, JSON.stringify(all)); if (notify) window.dispatchEvent(new Event(EVENT)); return true; }
   catch { return false; }
 }
 
@@ -48,7 +48,7 @@ export function slice(name) {
   if (!(name in all)) {
     if (!(name in SEEDS)) throw new Error(`Unknown data slice: ${name}`);
     all[name] = SEEDS[name]();
-    writeAll(all);
+    writeAll(all, false); // storing the starting sample is not a change, so screens are not redrawn mid-form
   }
   return structuredClone(all[name]);
 }
@@ -153,6 +153,8 @@ const SEEDS = {
     { id: 'A-2', at: at(-1, 18, 2), who: 'Owner', action: 'Changed the price of Lash Lift to GH₵ 350' },
     { id: 'A-1', at: at(-1, 15, 21), who: 'Kajal', action: 'Recorded a part payment of GH₵ 800 for Naa Adjeley' },
   ],
+  // Service menu changes published from the studio's Services screen.
+  menu: () => ({ prices: {}, added: [], publishedAt: null }),
   // Website editor: switches and banner shown on the public site.
   website: () => ({ banner: 'December glow-up: book any colour service and get a free treatment.', showBanner: true, giftCards: true, onlineBooking: true, published: at(-1, 18) }),
 };
