@@ -1,0 +1,48 @@
+/* Zen-Z studio: comfortable reading sizes. Loaded last, so it sets the floor for every screen.
+   Nothing operational reads below 13px; working text sits at 15–16px; Montserrat everywhere. */
+.admin-body, .admin-body button, .admin-body input, .admin-body select, .admin-body textarea { font-family: Montserrat, Arial, sans-serif; }
+.admin-body { font-size: 15px; }
+
+/* Sidebar */
+.admin-body .sidebar .brand-name { font-size: 17px; }
+.admin-body .sidebar .brand-name small { font-size: 12px; letter-spacing: .3px; }
+.admin-body .nav-label { font-size: 12.5px; letter-spacing: 1.6px; }
+.admin-body .sidebar nav button { font-size: 15px; }
+.admin-body .sidebar nav button small { font-size: 12.5px; }
+.admin-body .workspace-label, .admin-body .sidebar .text-link, .admin-body .profile { font-size: 14px; }
+
+/* Top bar and footer */
+.admin-body .demo-pill { font-size: 12.5px; }
+.admin-body .avatar { font-size: 13px; }
+.admin-body .circle-button { font-size: 15px; }
+.admin-body .demo-strip, .admin-body .demo-strip button { font-size: 14px; }
+.admin-body .admin-footer, .admin-body .admin-footer span { font-size: 13px; }
+
+/* Headings, labels and text */
+.admin-body .eyebrow { font-size: 13px; letter-spacing: 1.6px; }
+.admin-body .page-head p { font-size: 16px; }
+.admin-body .panel p, .admin-body .insight p, .admin-body .notice, .admin-body .empty-state { font-size: 15px; }
+.admin-body .stat-label { font-size: 14px; }
+.admin-body .stat small { font-size: 13.5px; }
+.admin-body label { font-size: 14px; }
+.admin-body input, .admin-body select, .admin-body textarea { font-size: 15px; }
+.admin-body .button, .admin-body .secondary, .admin-body .panel-head button, .admin-body .insight button, .admin-body .client-card button { font-size: 14px; }
+.admin-body .status { font-size: 13px; padding: 5px 11px; }
+
+/* Tables */
+.admin-body table { font-size: 15px; }
+.admin-body th { font-size: 12.5px; letter-spacing: 1.2px; }
+
+/* Calendar and lists */
+.admin-body .calendar-date-label, .admin-body .schedule-head span, .admin-body .calendar-key span,
+.admin-body .time-axis span, .admin-body .calendar-slot span, .admin-body .calendar-slot { font-size: 13px; }
+.admin-body .team-card p, .admin-body .staff-meta, .admin-body .team-row div, .admin-body .client-meta span,
+.admin-body .client-meta strong, .admin-body .catalog-card .eyebrow { font-size: 14px; }
+.admin-body .bar-col small, .admin-body .chart-value small { font-size: 13.5px; }
+
+@media (max-width: 760px) {
+  .admin-body .sidebar nav button { font-size: 14px; }
+  .admin-body .page-head p { font-size: 15px; }
+  .admin-body .button, .admin-body .secondary { font-size: 14px; }
+  .admin-body .status { font-size: 12.5px; }
+}

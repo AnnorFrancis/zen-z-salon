@@ -1,4 +1,4 @@
-// TCS third edition: slideshows, service showcase, reveals, parallax and live salon hours.
+// Zen-Z third edition: slideshows, service showcase, reveals, parallax and live salon hours.
 import {services,money,escapeHTML} from './data.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -6,17 +6,19 @@ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 document.documentElement.classList.add('js');
 if(!$('#intro-curtain'))document.documentElement.classList.add('no-intro');
 
-// Accra runs on GMT all year. Hours from the salon's Fresha listing: [open, close] in hours, Sunday first.
-const HOURS=[[13,18],[8,19],[8,19],[8,18],[8,19],[8,19],[8,19]];
-const fmt=h=>`${h>12?h-12:h}${h>=12?'pm':'am'}`;
-function salonStatus(){const now=new Date(),d=now.getUTCDay(),h=now.getUTCHours()+now.getUTCMinutes()/60,[o,c]=HOURS[d];
-  if(h>=o&&h<c)return{open:true,text:`Open now · until ${fmt(c)}`};
-  if(h<o)return{open:false,text:`Opens today at ${fmt(o)}`};
-  const n=HOURS[(d+1)%7];return{open:false,text:`Closed now · opens ${fmt(n[0])} tomorrow`};}
+// Accra runs on GMT all year. Sunday first; null means closed all day.
+const HOURS=[[9.5,20],null,[9.5,20],[9.5,20],[9.5,20],[9.5,20],[9.5,20]];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const fmt=h=>{const whole=Math.floor(h),minute=Math.round((h-whole)*60);return `${whole%12||12}${minute?':'+String(minute).padStart(2,'0'):''}${whole>=12?'pm':'am'}`;};
+function salonStatus(now=new Date()){const d=now.getUTCDay(),h=now.getUTCHours()+now.getUTCMinutes()/60,hours=HOURS[d];
+  if(hours){const [o,c]=hours;if(h>=o&&h<c)return{open:true,text:`Open now · until ${fmt(c)}`};
+    if(h<o)return{open:false,text:`Opens today at ${fmt(o)}`};}
+  for(let offset=1;offset<=7;offset++){const day=(d+offset)%7,next=HOURS[day];if(next){const when=offset===1&&hours?'tomorrow':DAYS[day];return{open:false,text:`Closed now · opens ${when} at ${fmt(next[0])}`};}}}
 const status=$('.hg-status');
 if(status){const s=salonStatus();status.querySelector('span').textContent=s.text;status.classList.toggle('closed',!s.open);}
-$$('.hours-panel dl>div').forEach(row=>{const t=row.querySelector('dt').textContent,d=new Date().getUTCDay();
-  const map={0:/Sunday/,1:/Monday/,2:/Tuesday/,3:/Wednesday/,4:/Thursday/,5:/Thursday/,6:/Thursday/};if(map[d].test(t))row.classList.add('today');});
+function includesDay(label,day){const named=[...label.matchAll(/Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday/g)].map(m=>DAYS.indexOf(m[0]));
+  if(named.length===2&&/[–—-]|\bto\b/.test(label)){for(let d=named[0];;d=(d+1)%7){if(d===day)return true;if(d===named[1])break;}return false;}return named.includes(day);}
+$$('.hours-panel dl>div').forEach(row=>{if(includesDay(row.querySelector('dt').textContent,new Date().getUTCDay()))row.classList.add('today');});
 
 // Load a lazily held image source when its slide is first shown.
 function wake(el){if(!el)return;[el,...el.querySelectorAll('[data-src],[data-srcset]')].forEach(i=>{if(i.dataset.srcset){i.srcset=i.dataset.srcset;delete i.dataset.srcset;}if(i.dataset.src){i.src=i.dataset.src;delete i.dataset.src;}});}
@@ -46,25 +48,25 @@ $$('.pi-slides').forEach(b=>rotator(b,'picture',5200));
 
 // Service showcase: every category with its own slideshow, price list and search.
 const CATS=[
- ['Hair Services','Hair care & treatments','Silk presses, Olaplex and Affirm treatments, shampoo and styling.',['lx-silkpress','lx-blowout','work-1-small']],
- ['Hair & styling','Cuts, wigs & styling','Pixie cuts, layering, closure and frontal installs.',['lx-pixie','work-2-small','lx-custom-unit']],
- ['Braids','Braids & twists','Knotless, boho braids and passion twists.',['lx-updo-braid','lx-boho','lx-feedin']],
- ['Colouring Service','Colour','Balayage, highlights, full colour and wig colouring.',['lx-colour','lx-lace','lx-sleek-bun']],
- ['Nails','Nails','Luxury manicures and pedicures, builder gel, acrylics and nail art.',['work-3-small','lx-acrylic','work-4-small']],
- ['Eyebrows & eyelashes','Brows & lashes','Volume lash sets, lamination, microblading and microshading.',['lx-lashes','work-8-small','lx-brows']],
- ['Makeup','Makeup','From a soft glam to full glam and occasion makeup.',['lx-glam','lx-bridal','lx-pearl-bun']],
- ['Lips','Lips','Lip blush and lip neutralisation.',['lx-lips','lx-glow']],
- ['Facials and Aesthetic Treatments','Facials & skin','HydraRadiance, RejuGlow, peels, dermaplaning and microneedling.',['lx-glow','work-6','lx-gel']],
- ['Massage','Massage','Deep tissue, hot stone, lymphatic drainage and reflexology.',['salon-2','salon-4','editorial-spa']],
- ['Wax Services','Waxing','Full and half leg, arm, Hollywood and more.',['lx-afro','lx-pedicure','salon-4']]];
+ ['Haircuts & Styling','Cuts & styling','Precision cuts for him and her, blow-dries, blow-outs and finishing.',['zen-work-2-small','lx-blowout','zen-work-8-small']],
+ ['Colour & Treatments','Colour & treatments','Balayage, colour, perms, extensions and repairing treatments.',['zen-work-3-small','zen-work-6','zen-work-4-small']],
+ ['Brows & Lashes','Brows & lashes','Threading, lamination, microblading, lash lifts and extensions.',['lx-lashes','lx-brows','lx-glam']],
+ ['Threading & Waxing','Threading & waxing','Face threading and waxing for him and her, from brows to full body.',['lx-glow','lx-pedicure','zen-interior']],
+ ['Facials & Skin','Facials & skin','Skin-care and Lotus facials, acne care, tan clear and tanning.',['lx-glow','editorial-spa','lx-gel']],
+ ['Nails','Nails','Manicures, pedicures and acrylic sets.',['lx-acrylic','lx-gel','lx-space-nails']],
+ ['Massage & Body','Massage & body','Body massages and scrubs to unwind and recharge.',['editorial-spa','zen-interior','lx-basin']],
+ ['Make-up & Bridal','Make-up & bridal','Make-up, make-up with hair, permanent make-up and full bridal packages.',['lx-glam','lx-bridal','lx-pearl-bun']]];
+// Google landing page for each category, in CATS order.
+const CAT_PAGES=['haircuts-labone-accra.html','hair-colour-treatments-labone-accra.html','brows-lashes-labone-accra.html','threading-waxing-labone-accra.html','facials-skin-labone-accra.html','nails-labone-accra.html','massage-body-labone-accra.html','makeup-bridal-labone-accra.html'];
 const src=n=>`assets/${n}.webp`;
+const photoAlt={'zen-work-2-small':'Sleek chestnut cut in front of the gold Zen-Z letters','zen-work-8-small':'Blonde balayage curls at Zen-Z','zen-work-3-small':'Ash-blonde lob with soft waves at Zen-Z','zen-work-6':'Copper-auburn hair colour at Zen-Z','zen-work-4-small':'Burgundy highlights at Zen-Z','zen-interior':'Wide view of the Zen-Z lounge and styling floor','lx-blowout':'Editorial inspiration: hair blow-dry','lx-lashes':'Editorial inspiration: lash extensions','lx-brows':'Editorial inspiration: brow styling','lx-glam':'Editorial inspiration: make-up application','lx-glow':'Editorial inspiration: skin care','lx-pedicure':'Editorial inspiration: pedicure','editorial-spa':'Editorial inspiration: spa treatment','lx-gel':'Editorial inspiration: gel nails','lx-acrylic':'Editorial inspiration: acrylic nails','lx-space-nails':'Editorial inspiration: nail studio','lx-basin':'Editorial inspiration: salon wash basin','lx-bridal':'Editorial inspiration: bridal styling','lx-pearl-bun':'Editorial inspiration: pearl-adorned bun'};
 const results=$('#svc-results');
 if(results){let active='all';const search=$('#svc-search'),count=$('#svc-count');
-  const list=services.filter(s=>/^\d+$/.test(s.id));
+  const list=services.filter(s=>/^Z\d{3}$/.test(s.id));
   $('#svc-chips').innerHTML=`<button data-cat="all" aria-pressed="true">All services</button>`+CATS.map((c,n)=>`<button data-cat="${n}" aria-pressed="false">${c[1]}</button>`).join('');
-  // data.js keeps each Fresha menu category in `description` and folds `category` into Hair/Beauty/Wellness.
+  // data.js keeps each preview menu category in `description` and folds `category` into Hair/Beauty/Wellness.
   results.innerHTML=CATS.map((c,n)=>{const rows=list.filter(s=>s.description===c[0]).sort((a,b)=>a.price-b.price);const from=rows.length?Math.min(...rows.map(r=>r.price)):0;
-    return `<section class="cat-block" id="cat-${n}" data-cat="${n}"><div class="cat-media tilt">${c[3].map((im,k)=>`<img ${k?`data-src="${src(im)}"`:`src="${src(im)}"`} alt="${escapeHTML(c[1])}" class="${k?'':'on'}" loading="lazy">`).join('')}<div class="cat-dots">${c[3].map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div><div class="cat-glass"><small>${String(n+1).padStart(2,'0')} · ${rows.length} SERVICES</small><h2>${escapeHTML(c[1])}</h2><p>${escapeHTML(c[2])}</p></div></div>
+    return `<section class="cat-block" id="cat-${n}" data-cat="${n}"><div class="cat-media tilt">${c[3].map((im,k)=>`<img ${k?`data-src="${src(im)}"`:`src="${src(im)}"`} alt="${escapeHTML(photoAlt[im])}" class="${k?'':'on'}" loading="lazy">`).join('')}<div class="cat-dots">${c[3].map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div><div class="cat-glass"><small>${String(n+1).padStart(2,'0')} · ${rows.length} SERVICES</small><h2>${escapeHTML(c[1])}</h2><p>${escapeHTML(c[2])}</p>${CAT_PAGES[n]?`<a class="cat-more" href="${CAT_PAGES[n]}">More about ${escapeHTML(c[1].toLowerCase())} ↗</a>`:''}</div></div>
     <div class="cat-list"><p class="eyebrow">STARTING FROM ${money(from).toUpperCase()}</p>${rows.map(s=>`<article class="svc-row" data-name="${escapeHTML((s.name+' '+c[1]).toLowerCase())}"><h3>${escapeHTML(s.name.trim())}</h3><div class="row-meta"><strong><small>from</small>${money(s.price)}</strong><span>${s.minutes} min</span></div><button data-service="${s.id}" aria-label="Book ${escapeHTML(s.name.trim())}">↗</button></article>`).join('')}</div></section>`;}).join('')+`<p class="svc-empty" hidden>No services match that search. Try “lash”, “braids” or “facial”.</p>`;
   $$('.cat-media').forEach((m,n)=>{rotator(m,'img',3400,n*400);tilt(m);});
   const apply=()=>{const q=search.value.trim().toLowerCase();let shown=0;
@@ -90,6 +92,6 @@ addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(f
 if(fine&&!reduce)$$('.plum-story').forEach(sec=>{const g=sec.querySelector('.glass-object');if(!g)return;sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;g.style.transform=`perspective(900px) rotateY(${x*28}deg) rotateX(${-y*22}deg) translateZ(20px)`;});sec.addEventListener('pointerleave',()=>g.style.transform='');});
 
 // Count-up numbers.
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,end=+el.dataset.count,t0=performance.now();
-  const step=t=>{const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+(el.dataset.suffix||'');if(p<1)requestAnimationFrame(step);};reduce?el.textContent=end+(el.dataset.suffix||''):requestAnimationFrame(step);}),{threshold:.4});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,end=+el.dataset.count,places=(el.dataset.count.split('.')[1]||'').length,t0=performance.now();
+  const step=t=>{const p=Math.min((t-t0)/1400,1);el.textContent=(end*(1-Math.pow(1-p,3))).toFixed(places)+(el.dataset.suffix||'');if(p<1)requestAnimationFrame(step);};reduce?el.textContent=end+(el.dataset.suffix||''):requestAnimationFrame(step);}),{threshold:.4});
 $$('[data-count]').forEach(el=>cio.observe(el));

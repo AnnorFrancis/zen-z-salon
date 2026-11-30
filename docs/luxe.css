@@ -1,4 +1,4 @@
-/* TCS third edition: cinematic intro, photographic hero, real glass over imagery and a fuller motion system. */
+/* Zen-Z third edition: cinematic intro, photographic hero, real glass over imagery and a fuller motion system. */
 :root{--plum:#553349;--plum-deep:#2a1724;--rose:#995c76;--blush:#edc3d2;--pearl:#f6eff3;--ink:#35242d;--ease:cubic-bezier(.2,.75,.2,1);--glass-bg:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.07));--glass-line:rgba(255,255,255,.42)}
 
 /* ---------- Cinematic intro ---------- */
@@ -230,7 +230,7 @@ footer.lux-footer{display:block;padding:80px 7% 30px;background:radial-gradient(
 .gallery-photo:hover>span{transform:none;opacity:1}
 .gallery-photo small{color:#f3d6e1}
 
-/* ---------- About: numbers and the TCS way ---------- */
+/* ---------- About: numbers and the Zen-Z way ---------- */
 .numbers{position:relative;padding:100px 7%;background:linear-gradient(135deg,#3a2032,#5b3550 55%,#2a1724);overflow:hidden;isolation:isolate}
 .numbers:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 15% 20%,rgba(237,195,210,.35),transparent 40%),radial-gradient(circle at 90% 90%,rgba(153,92,118,.5),transparent 45%)}
 .num-grid{max-width:1300px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}

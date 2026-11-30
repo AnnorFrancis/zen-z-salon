@@ -1,32 +1,18 @@
-# TCS upgrade handoff — 26 October 2026
-
-## Objective
-Expand the existing single-page concept into a polished multi-page salon website; photographic slideshow hero, stronger glass effects, richer second section, complete service catalogue, larger management text and a usable overview calendar. Preserve demo booking/checkout behavior. Publish to existing GitHub Pages repository.
+﻿# Zen-Z handoff — 30 November 2026
 
 ## Status
-Round two (Codex) and the third edition (Claude Code) are complete, checked in a real browser at 1440, 375 and 320 px, and published. See README "Third edition" and QUALITY.md.
+Stage 1 done: the TCS concept is cloned exactly (design, structure, animation, flows) and rebranded to Zen-Z Salon for
+Him & Her with Zen-Z's name, tagline, Labone address, phone, WhatsApp, hours (Tue–Sun 9:30–8, Monday closed),
+Google rating, 43 published services (sample prices), real photos, staff name Kajal, unisex demo clients and new
+storage keys. Checked in a real browser on desktop and 375 px; booking rules tested (Mondays, opening and closing
+limits, overlaps, past and invalid dates).
 
-## Original checklist (all done)
-- [done] Source additional licensed editorial salon photographs and record attribution.
-- [done] Home: full-background slideshow with legible copy, controls, pause and reduced motion.
-- [done] Home: dimensional visual introduction replacing the plain text-only section.
-- [done] Shared translucent navigation: Home, Services, Gallery, About, Contact, Book appointment.
-- [done] Dedicated Services page with category imagery, search, category filtering and booking.
-- [done] Dedicated Gallery page with salon portfolio and clearly separated editorial inspiration.
-- [done] Dedicated About and Contact pages.
-- [done] Readable management UI (14–16px operational text, larger headings and controls).
-- [done] Overview booking calendar: date navigation, month grid, day/artist schedule and create/manage appointments.
-- [done] Motion, hover, keyboard and reduced-motion checks.
-- [done] Responsive checks, performance/accessibility audits and deployment.
-
-## Existing architecture
-Static HTML/CSS/ES modules. `data.js` contains services and localStorage demo data. `site.js` handles public booking. `admin/admin.js` handles management. `build.cjs` copies files to `dist/`; `node build.cjs --pages` also updates `docs/`, the GitHub Pages source. `server.cjs` serves dist at 127.0.0.1:4173. `qa/` is ignored and contains tests and Lighthouse reports.
-
-## Deployment
-Repository: https://github.com/AnnorFrancis/tcs-classic-sculpt
-Website: https://annorfrancis.github.io/tcs-classic-sculpt/
-Management: https://annorfrancis.github.io/tcs-classic-sculpt/admin/
-Deploy by building with --pages, committing source + docs, pushing main and verifying Pages completion.
+## Next stages (agreed with the user)
+1. Add new "next level" features of our own: payments, AI assistant, SEO, client search and competitive tools.
+2. Then port chosen features from the Bēsia Studio Manager (C:\Users\DELL\Desktop\Clients\BESIA).
 
 ## Constraints
-No genuine reservations/payments/messages. Keep fictional management data. Supplementary stock imagery must be identified as editorial inspiration, never falsely presented as TCS premises/work. Original TCS photos came from matching Fresha listing (see README). Retain noindex for independent proposal. Browser control was disabled in previous turn; recheck before manual QA. Do not claim unmeasured rankings or complete manual testing.
+- Still a private proposal: keep `noindex` and `robots.txt` Disallow until the owner approves a launch.
+- No real bookings, payments or messages. Demo records stay fictional.
+- Stock photos stay labelled as inspiration. Get the owner's confirmation for Zen-Z photo use and real prices.
+- The remote `tcs-original` points at the TCS repository with pushing disabled. Never push Zen-Z work there.

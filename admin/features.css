@@ -1,0 +1,70 @@
+/* Zen-Z studio: shared pieces for the feature screens, drawn from the studio's own palette. */
+
+/* Sidebar group headings for the feature screens */
+.admin-body .sidebar nav .nav-group { margin: 22px 13px 8px; }
+.admin-body .sidebar { overflow-y: auto; overflow-x: hidden; }
+@media (max-width: 760px) { .admin-body .sidebar nav .nav-group { display: none; } }
+
+/* The plain one-line "what this does" under every screen title */
+.fx-intro { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -6px 0 26px; padding: 14px 18px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .75), rgba(246, 239, 243, .7)); border: 1px solid #eadfe4;
+  box-shadow: 0 10px 30px -22px rgba(85, 51, 73, .45); color: #4a3541; font-size: 15.5px; line-height: 1.5; }
+.fx-intro span { flex: none; font-size: 12.5px; letter-spacing: 1.4px; text-transform: uppercase; color: #fff; background: #553349; border-radius: 30px; padding: 5px 12px; }
+
+/* Panels and layout */
+.fx-screen .panel + .panel, .fx-screen .stats + .panel, .fx-screen .fx-grid + .panel, .fx-screen .panel + .fx-grid { margin-top: 22px; }
+.fx-body { padding: 4px 0; }
+.fx-pad { padding: 20px 24px; }
+.fx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.fx-grid.two { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.fx-card { background: #fffdfb; border: 1px solid #e8e0dd; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
+  transition: transform .35s cubic-bezier(.2, .75, .2, 1), box-shadow .35s; }
+.fx-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -26px rgba(85, 51, 73, .5); }
+.fx-card h3 { margin: 0; font-size: 18px; font-weight: 500; color: #35242d; }
+.fx-card p { margin: 0; font-size: 15px; color: #6c5d66; line-height: 1.55; }
+.fx-card .fx-big { font-size: 28px; font-weight: 400; letter-spacing: -.5px; color: #35242d; }
+.fx-card.dark { background: radial-gradient(circle at 100% 0, #6b3f5c, #2a1724 70%); color: #fff; border: 0; }
+.fx-card.dark h3, .fx-card.dark .fx-big { color: #fff; }
+.fx-card.dark p { color: #f1dfe8; }
+.fx-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.fx-spread { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fx-muted { color: #776a72; font-size: 14px; }
+.fx-tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 30px; background: #f6eff3; color: #553349; font-size: 13px; }
+
+/* Table helpers */
+.fx-who { display: inline-flex; align-items: center; gap: 10px; }
+.fx-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.fx-actions .button, .fx-actions .secondary { margin: 0; min-height: 38px; padding: 8px 14px; }
+.fx-wa { text-decoration: none; color: inherit; }
+
+/* Forms inside the editor dialog */
+.fx-form label { display: flex; flex-direction: column; align-items: stretch; gap: 7px; margin: 0 0 16px; font-size: 14px; }
+.fx-form input, .fx-form select, .fx-form textarea { width: 100%; box-sizing: border-box; }
+.fx-form textarea { min-height: 96px; padding: 12px; border: 1px solid #ded4d8; border-radius: 8px; resize: vertical; }
+.fx-form .fx-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fx-error { color: #a13d4f; font-size: 14px; min-height: 1em; margin: 4px 0 0; }
+
+/* Pipeline columns (Client radar) */
+.fx-board { display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: 14px; overflow-x: auto; padding-bottom: 6px; }
+.fx-col { background: #faf6f3; border: 1px solid #ece3e0; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 200px; }
+.fx-col > h3 { margin: 0 0 4px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: #83747c; font-weight: 500; }
+
+/* Phone-sized preview frame (stylist view, client screen, message preview) */
+.fx-phone { max-width: 380px; margin: 0 auto; border-radius: 34px; padding: 14px; background: #1f1219; box-shadow: 0 30px 60px -30px rgba(42, 23, 36, .7); }
+.fx-phone > div { background: #fffdfb; border-radius: 24px; padding: 22px; min-height: 420px; }
+
+@media (max-width: 760px) {
+  .fx-form .fx-two { grid-template-columns: 1fr; }
+  .fx-board { grid-template-columns: repeat(4, 78vw); }
+  .fx-intro { font-size: 14.5px; }
+}
+@media print { .fx-intro { display: none; } }
+
+/* Feature tables: let descriptive cells wrap; keep money and actions on one line */
+.fx-screen td { white-space: normal; vertical-align: middle; line-height: 1.45; }
+.fx-screen td strong, .fx-screen td .status { white-space: nowrap; }
+
+/* Help dialog: the studio map */
+.fx-help { display: grid; gap: 12px; margin: 14px 0 18px; }
+.fx-help p { margin: 0; padding: 12px 14px; border-radius: 12px; background: #f9f4f6; font-size: 14.5px; line-height: 1.55; }
+.fx-help strong { color: #553349; font-weight: 600; }

@@ -1,4 +1,4 @@
-/* TCS second edition — motion, glass and a more generous reading scale. */
+/* Zen-Z second edition — motion, glass and a more generous reading scale. */
 html{scroll-padding-top:110px}
 body{font-size:16px}
 .nav-shell{position:fixed;transition:top .35s,padding .35s,box-shadow .35s,background .35s;backdrop-filter:blur(25px) saturate(130%);background:#fffaf0c9;box-shadow:0 8px 40px #4825320c}

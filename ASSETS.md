@@ -1,20 +1,31 @@
 # Photograph sources
 
-TCS portfolio and actual salon photographs: the matching [TCS Hair and Beauty Fresha listing](https://www.fresha.com/a/tcs-hair-and-beauty-accra-5th-circular-road-lrzczfp3). Original source notes remain in README.md.
+## Zen-Z's own photographs
 
-Additional editorial stock photographs by **Max Vakhtbovych**, downloaded from Pexels on 26 October 2026:
+All `assets/zen-*.webp` files are Zen-Z's own photos from its public Google Business profile, as shown on
+zen-z-salon.grexa.site (downloaded 30 November 2026), cropped and compressed locally to the sizes the layout uses.
+Ownership stays with Zen-Z.
 
-- `editorial-salon.webp`: https://www.pexels.com/photo/beauty-salon-interior-design-7750099/
-- `editorial-studio.webp`: https://www.pexels.com/photo/photo-of-a-hair-salon-7750115/
-- `editorial-spa.webp`: https://www.pexels.com/photo/modern-workplace-of-cosmetology-salon-with-couch-6899538/
+| File | Shows |
+|---|---|
+| zen-lounge, zen-lounge-m, zen-interior | The lounge: gold arch with the Z logo, green wall, wood slats, styling chairs |
+| zen-exterior, zen-exterior-m, zen-night | The Zen-Z building at night, Labone |
+| zen-storefront | The lit shop sign, "ZEN-Z SALON For Him & Her" |
+| zen-work-1 | Stylist finishing copper-red colour curls |
+| zen-work-2 | Sleek chestnut cut in front of the gold ZEN-Z letters |
+| zen-work-3 | Ash-blonde lob with soft waves |
+| zen-work-4 | Burgundy highlights |
+| zen-work-6 | Copper-auburn colour |
+| zen-work-8 | Blonde balayage curls |
 
-These are presented as editorial inspiration, not TCS premises or work. Source pages identify the downloads as free to use. Pexels licence: https://www.pexels.com/license/. Locally optimised WebP files and responsive mobile variants are used. No Pinterest images or unverified Instagram content were copied.
+## Editorial stock (inspiration only)
 
-Montserrat is locally hosted; see assets/OFL.txt.
+These illustrate the concept and are labelled as inspiration on the site. They never show Zen-Z clients or premises.
 
-## Third edition: Unsplash photographs
-
-All `assets/lx-*.webp` files are Unsplash photographs, free to use under the Unsplash License (https://unsplash.com/license), downloaded from the Unsplash CDN on 26 October 2026 and resized locally. `-m` files are phone crops, `-s` files are small versions. Some hero images are mirrored. They illustrate the concept and do not show TCS clients or premises; the site's Credits dialog says so.
+- `editorial-salon.webp`, `editorial-studio.webp`, `editorial-spa.webp`: Max Vakhtbovych on Pexels
+  (https://www.pexels.com/license/).
+- All `assets/lx-*.webp` files: Unsplash photographs under the Unsplash License (https://unsplash.com/license),
+  downloaded 26 October 2026 and resized locally. `-m` files are phone crops, `-s` files small versions. Photo ids:
 
 | File | Unsplash photo |
 |---|---|
@@ -47,4 +58,6 @@ All `assets/lx-*.webp` files are Unsplash photographs, free to use under the Uns
 | lx-pearl-bun | photo-1624667773099-1b80ae774080 |
 | lx-custom-unit | photo-1611579742682-f65d14fab39b |
 
-Full URLs are `https://images.unsplash.com/<photo id>`.
+Full URLs are `https://images.unsplash.com/<photo id>`. Montserrat is self-hosted; see `assets/OFL.txt`.
+
+There is no men's grooming photo yet. A real Zen-Z photo of a men's cut would strengthen the "for Him" message.

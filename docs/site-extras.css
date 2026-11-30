@@ -1,0 +1,134 @@
+/* Zen-Z website extras: Concierge chat, offer banner, Him & Her booking and the deposit step.
+   Uses the site's plum, rose, blush and pearl palette; falls back to the hex values on pages without luxe.css. */
+
+/* ---------- Concierge launcher ---------- */
+.zc-launch,.zc-panel,.zc-panel *,.zc-banner,.zc-banner *{box-sizing:border-box}
+.zc-launch{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:58px;height:58px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.38);background:linear-gradient(140deg,rgba(85,51,73,.9),rgba(42,23,36,.88));-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);color:var(--pearl,#f6eff3);font-family:var(--font,Montserrat,Arial,sans-serif);font-size:15px;font-weight:500;letter-spacing:.2px;box-shadow:0 14px 34px rgba(42,23,36,.3),inset 0 1px 0 rgba(255,255,255,.25);cursor:pointer;transition:transform .35s cubic-bezier(.2,.75,.2,1),box-shadow .35s,background .35s}
+.zc-launch:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(42,23,36,.36),inset 0 1px 0 rgba(255,255,255,.3)}
+.zc-launch:focus-visible{outline:3px solid var(--blush,#edc3d2);outline-offset:4px}
+.zc-spark{font-size:21px;line-height:1;color:var(--blush,#edc3d2);display:inline-block;animation:zc-twinkle 4.5s ease-in-out infinite}
+.zc-label{display:none}
+@media(min-width:761px){.zc-launch{width:auto;padding:0 22px 0 18px}.zc-label{display:inline}}
+@keyframes zc-twinkle{0%,100%{transform:rotate(0) scale(1);opacity:1}50%{transform:rotate(45deg) scale(.86);opacity:.8}}
+
+/* ---------- Concierge panel ---------- */
+.zc-panel{position:fixed;right:20px;bottom:92px;z-index:61;display:flex;flex-direction:column;width:min(380px,calc(100vw - 40px));max-height:min(620px,calc(100vh - 130px));max-height:min(620px,calc(100svh - 130px));border-radius:22px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(246,239,243,.8));-webkit-backdrop-filter:blur(26px) saturate(140%);backdrop-filter:blur(26px) saturate(140%);border:1px solid rgba(255,255,255,.75);box-shadow:0 30px 80px rgba(42,23,36,.28),inset 0 1px 0 #fff;color:var(--ink,#35242d);font-family:var(--font,Montserrat,Arial,sans-serif);font-size:15px;line-height:1.55;opacity:0;transform:translateY(14px) scale(.98);transform-origin:bottom right;transition:opacity .35s cubic-bezier(.2,.75,.2,1),transform .35s cubic-bezier(.2,.75,.2,1)}
+.zc-panel.open{opacity:1;transform:none}
+.zc-panel[hidden]{display:none}
+.zc-panel:focus{outline:none}
+.zc-panel :focus-visible{outline:3px solid #a25a84;outline-offset:2px}
+.zc-head{display:flex;align-items:center;gap:12px;padding:16px 16px 14px 18px;background:linear-gradient(135deg,var(--plum,#553349),var(--plum-deep,#2a1724));color:#fff}
+.zc-avatar{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:var(--blush,#edc3d2);font-size:18px}
+.zc-head>div{flex:1;min-width:0}
+.zc-head h2{margin:0;font-size:17px;font-weight:600;letter-spacing:.1px;line-height:1.25;color:#fff}
+.zc-head p{margin:2px 0 0;font-size:14px;color:rgba(246,239,243,.72);line-height:1.3}
+.zc-close{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:24px;line-height:1;cursor:pointer;transition:background .35s}
+.zc-close:hover{background:rgba(255,255,255,.22)}
+.zc-log{flex:1;min-height:150px;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px}
+.zc-msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.55;overflow-wrap:anywhere;animation:zc-in .35s cubic-bezier(.2,.75,.2,1)}
+.zc-msg p{margin:0 0 8px;color:inherit;font-size:15px}
+.zc-msg p:last-child{margin-bottom:0}
+.zc-msg.bot{align-self:flex-start;background:rgba(255,255,255,.92);border:1px solid #efe2e8;border-bottom-left-radius:6px;box-shadow:0 4px 14px rgba(53,36,45,.05)}
+.zc-msg.me{align-self:flex-end;background:var(--plum,#553349);color:#fff;border-bottom-right-radius:6px;white-space:pre-wrap}
+@keyframes zc-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.zc-typing{display:flex;gap:5px;align-items:center;padding:14px 16px}
+.zc-typing span{width:7px;height:7px;border-radius:50%;background:var(--rose,#a2687d);animation:zc-dot 1s infinite ease-in-out}
+.zc-typing span:nth-child(2){animation-delay:.15s}.zc-typing span:nth-child(3){animation-delay:.3s}
+@keyframes zc-dot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.zc-cards{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.zc-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 12px;border-radius:12px;background:var(--pearl,#f6eff3);border:1px solid #eddde5}
+.zc-card>div{min-width:0}
+.zc-card strong{display:block;font-size:15px;font-weight:600;color:var(--plum-deep,#2a1724);line-height:1.3}
+.zc-card span{display:block;font-size:14px;color:#6c5864}
+.zc-book{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--plum,#553349);color:#fff;border:0;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .35s,transform .35s}
+.zc-book:hover{background:#6a405c;transform:translateY(-1px)}
+.zc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zc-link{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #d9c2cd;color:var(--plum,#553349);font-size:14px;font-weight:500;cursor:pointer;transition:background .35s,border-color .35s}
+.zc-link:hover{background:var(--pearl,#f6eff3);border-color:var(--rose,#a2687d)}
+.zc-wa{background:var(--plum,#553349);border-color:var(--plum,#553349);color:#fff}
+.zc-wa:hover{background:#6a405c;border-color:#6a405c}
+.zc-cats{display:grid;gap:4px;margin:8px 0}
+.zc-cat{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;font-size:14px;background:var(--pearl,#f6eff3);transition:background .35s}
+.zc-cat:hover{background:#f0dfe7}
+.zc-cat span:last-child{color:var(--rose,#a2687d);white-space:nowrap}
+.zc-chips{display:flex;gap:8px;padding:10px 16px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-top:1px solid rgba(85,51,73,.08)}
+.zc-chips::-webkit-scrollbar{display:none}
+.zc-chips button{flex:none;min-height:38px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid #dcc5d0;color:var(--plum,#553349);font-size:14px;cursor:pointer;white-space:nowrap;transition:background .35s,border-color .35s}
+.zc-chips button:hover{background:#fff;border-color:var(--rose,#a2687d)}
+.zc-form{display:flex;gap:8px;padding:10px 16px 16px;margin:0}
+.zc-form input{flex:1;min-width:0;width:auto;min-height:46px;padding:10px 16px;border-radius:999px;border:1px solid #dccbd3;background:#fff;color:var(--ink,#35242d);font-size:16px}
+.zc-form input:focus{outline:2px solid var(--rose,#a2687d);outline-offset:1px}
+.zc-form button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--plum,#553349);color:#fff;font-size:19px;cursor:pointer;transition:background .35s,transform .35s}
+.zc-form button:hover{background:#6a405c;transform:translateY(-1px)}
+.zc-hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Offer banner ---------- */
+.zc-banner{position:fixed;left:20px;bottom:24px;z-index:55;display:flex;align-items:center;gap:6px;max-width:min(440px,calc(100vw - 120px));padding:5px 6px 5px 16px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(246,239,243,.66));-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 34px rgba(42,23,36,.16);color:var(--ink,#35242d);font-family:var(--font,Montserrat,Arial,sans-serif);animation:zc-in .35s cubic-bezier(.2,.75,.2,1)}
+.zc-banner-star{flex:none;color:var(--rose,#a2687d);font-size:16px}
+.zc-banner-text{flex:1;min-width:0;padding:6px 4px;background:none;border:0;color:inherit;font-size:14px;line-height:1.4;text-align:left;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.zc-banner-text:hover{color:var(--plum,#553349);text-decoration:underline;text-underline-offset:3px}
+.zc-banner-x{flex:none;width:36px;height:36px;border-radius:50%;background:transparent;border:0;color:var(--plum,#553349);font-size:20px;line-height:1;cursor:pointer;transition:background .35s}
+.zc-banner-x:hover{background:rgba(85,51,73,.08)}
+.zc-banner{transition:opacity .35s,transform .35s,visibility .35s}
+html.zc-hero .zc-banner{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
+@media(min-width:761px){html.zc-hero .zc-launch{width:58px;padding:0}html.zc-hero .zc-label{display:none}}
+@media(min-width:761px) and (max-width:1180px){html.zc-hero .zc-launch{bottom:84px}}
+
+/* ---------- Phones: chat becomes a full-width sheet ---------- */
+@media(max-width:760px){
+  .zc-launch{right:14px;bottom:14px;width:54px;height:54px}
+  html.zc-open .zc-launch{opacity:0;visibility:hidden;pointer-events:none}
+  .zc-panel{left:0;right:0;bottom:0;width:100%;max-height:86vh;max-height:86svh;border-radius:22px 22px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom);transform-origin:bottom center;transform:translateY(24px)}
+  .zc-banner{left:14px;bottom:18px;max-width:calc(100vw - 96px);padding-left:12px}
+  html.zc-open .zc-banner{display:none}
+}
+
+/* ---------- Booking dialog: Him & Her ---------- */
+#booking-form .zx-duo-toggle{flex-direction:row;align-items:center;gap:12px;padding:12px 14px;border:1px dashed #d8c3cd;border-radius:12px;background:rgba(255,255,255,.55);font-size:14px;cursor:pointer;transition:border-color .35s,background .35s}
+#booking-form .zx-duo-toggle:hover{border-color:var(--rose,#a2687d);background:rgba(255,255,255,.8)}
+#booking-form .zx-duo-toggle input{flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--plum,#553349);cursor:pointer}
+#booking-form .zx-duo-toggle em{font-size:15px}
+#booking-form .zx-duo-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px;border-radius:12px;background:rgba(246,239,243,.7);border:1px solid #eddde5;animation:zc-in .35s cubic-bezier(.2,.75,.2,1)}
+#booking-form .zx-duo-fields[hidden]{display:none}
+@media(max-width:760px){#booking-form .zx-duo-fields{grid-template-columns:1fr;gap:14px}}
+
+/* ---------- Booking dialog: deposit step ---------- */
+.zx-deposit{margin:20px 0 8px;padding:18px;border-radius:16px;background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(246,239,243,.75));border:1px solid #ecdde4;box-shadow:0 8px 26px rgba(53,36,45,.06);text-align:center}
+.zx-deposit[hidden],.zx-deposit [hidden]{display:none!important}
+#booking-success .zx-deposit p{font-size:14px;margin-bottom:12px}
+#booking-success .zx-deposit .zx-dep-lead{font-size:15px;color:var(--ink,#35242d)}
+.zx-dep-lead b{color:var(--plum,#553349);font-weight:600}
+.zx-dep-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.zx-dep-actions .button{flex:1 1 180px;font-size:14px;gap:10px}
+.zx-deposit .zx-dep-alt{background:transparent;color:var(--plum,#553349);border:1px solid var(--plum,#553349)}
+.zx-deposit .zx-dep-alt:hover{background:rgba(85,51,73,.06)}
+#booking-success .zx-dep-later{font-size:14px;margin:12px auto 0}
+.zx-pay{text-align:left;margin-top:4px}
+.zx-pay-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.zx-pay-head strong{font-size:15px;color:var(--plum-deep,#2a1724)}
+.zx-pay-back{background:none;border:0;padding:6px 0;color:var(--rose,#a2687d);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.zx-pay-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-bottom:14px}
+.zx-pay-grid label{font-size:14px}
+.zx-pay-grid input,.zx-pay-grid select{font-size:16px}
+.zx-pay .button{font-size:14px}
+.zx-pay .button[aria-busy="true"]{opacity:.8;cursor:progress}
+#booking-success .zx-pay-note{margin:10px 0 0;font-size:14px;color:var(--muted,#71656b);text-align:center}
+#booking-success .zx-pay-error{margin:6px 0 0;color:#a22d43;font-size:14px;text-align:center}
+#booking-success .zx-pay-error:empty{display:none}
+#booking-success .zx-dep-status{margin:10px 0 0;font-size:15px;color:var(--ink,#35242d)}
+#booking-success .zx-dep-status:empty{display:none}
+.zx-dep-status:focus{outline:none}
+.zx-dep-status.paid{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-radius:12px;background:#e4eadd;color:#2f4a2f;font-weight:600}
+.zx-dep-status.paid small{font-size:14px;font-weight:400;color:#415441}
+@media(max-width:520px){.zx-pay-grid{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){
+  .zc-launch,.zc-panel,.zc-msg,.zc-banner,.zc-book,.zc-link,.zc-chips button,#booking-form .zx-duo-fields{transition:none;animation:none}
+  .zc-spark,.zc-typing span{animation:none}
+  .zc-panel{transform:none}
+}
+@media print{.zc-launch,.zc-panel,.zc-banner{display:none!important}}
+
+/* Services page: link from each category to its Google landing page */
+.cat-glass .cat-more { display: inline-flex; margin-top: 12px; font-size: 14px; color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; opacity: .9; transition: opacity .35s; }
+.cat-glass .cat-more:hover { opacity: 1; }

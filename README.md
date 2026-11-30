@@ -1,10 +1,13 @@
-# The Classic Sculpt · Website & Studio
+﻿# Zen-Z Salon for Him & Her · Website & Studio
 
-Independent presentation concept for TCS Hair & Beauty, Cantonments, Accra.
+Presentation build for Zen-Z Salon for Him & Her, Labone, Accra. "Where Style Meets Serenity."
+
+Cloned from the TCS (The Classic Sculpt) concept: the same design, structure, animation and flows, rebranded with
+Zen-Z's own details, menu, hours and photographs.
 
 ## Run
 
-Requires Node.js 20+. No runtime dependencies or build installation required.
+Requires Node.js 20+. No runtime dependencies.
 
 ```
 node build.cjs
@@ -13,55 +16,64 @@ node server.cjs
 
 Website: http://127.0.0.1:4173/ · Management: http://127.0.0.1:4173/admin/
 
-Publish the contents of `dist/` to any static host, including GitHub Pages. Paths are relative and work under a repository subpath.
+`node build.cjs --pages` (or `npm run build:pages`) also refreshes `docs/`, the GitHub Pages source.
 
 ## Presentation walkthrough
 
-1. Explore the public site, service categories and portfolio lightbox.
-2. Save a demo appointment with fictional details and a free time.
-3. Open the management demo in the same browser. Find the appointment, confirm it, reschedule it, and record a simulated payment.
-4. Review the receipt, clients, inventory and live-calculated reports. Export appointments as CSV.
+1. Explore the public site, the 8 service categories and the gallery lightbox.
+2. Save a demo appointment with fictional details, Tuesday to Sunday between 9:30 am and 8 pm (the whole service must
+   finish by 8 pm; Mondays are closed).
+3. Open the management demo in the same browser. Find the appointment, confirm it, reschedule it and record a
+   simulated payment.
+4. Review the receipt, clients, inventory and reports. Export appointments as CSV.
 5. Reset demo data to restart the presentation.
 
 ## Scope
 
-This is a fully interactive static prototype, not a production salon operating system. Data is stored in this browser’s localStorage, shared between these two pages on the same origin. It is not synchronized across devices. No authentication, payment processing, notifications or real bookings are connected. Never enter real client information. Public demo data is fictional. Native dialogs provide focus management and Escape dismissal; reduced-motion preferences are respected.
+A fully interactive static prototype, not a production salon system. Data lives in this browser's localStorage
+(key `zenz-studio-demo-v1`, separate from the TCS demo on the same origin). No authentication, payment processing,
+notifications or real bookings are connected. Never enter real client information. Pages carry `noindex` while this
+is a private proposal.
 
-## Source and attribution
+## Zen-Z facts used
 
-- Supplied screenshot: TCS · The Classic Sculpt; 5th Circular Road; 025 645 0882.
-- Google Maps: https://www.google.com/maps/search/TCS+Hair+and+Beauty+Accra — exact name and phone corroborated, 26 October 2026.
-- Fresha: https://www.fresha.com/a/tcs-hair-and-beauty-accra-5th-circular-road-lrzczfp3 — matching phone +233 25 645 0882, address, services, hours, salon interiors and portfolio. Accessed 26 October 2026. Prices displayed are published non-discounted starting prices; final prices must be confirmed with the salon.
-- Images are the salon’s publicly displayed Fresha photos, locally compressed to WebP. Ownership remains with original rights holders. This is an independent proposal, not an endorsed official website. Obtain owner approval and image rights confirmation before production use.
-- Montserrat is distributed under the SIL Open Font License, downloaded from Google Fonts. No external font request is needed at runtime.
-- No verified Instagram profile was identified; no guessed social handle is used.
+- Zen-Z Salon for Him & Her, Labone (Kpeshie), Accra. Plus code HR9G+F8 Accra.
+- Phone 059 410 6753 (+233 59 410 6753). WhatsApp link uses the same number; confirm it is on WhatsApp.
+- Hours: Tuesday to Sunday 9:30 am to 8 pm; Monday closed.
+- 4.4 out of 5 from 39 Google reviews. Review quotes and the stylist name Kajal come from public Google reviews.
+- Sources: Google Maps listing and zen-z-salon.grexa.site (read 30 November 2026). Tagline from the shop sign.
+- The 45 services are Zen-Z's published service names, plus Hair Botox and clip-ins from her Instagram. Zen-Z publishes no prices, so all prices are **sample
+  prices** for the preview, labelled as such on the site. Replace them in `services.json` and `data.js`.
+- Instagram: @zen_z_salon_accra (verified). Its bio links to zenzsalon.net, which no longer exists.
 
-The management demo uses a fictional staff role alongside Rita, whose head stylist/artist listing appears on Fresha. All clients, transactions and inventory are invented samples, explicitly identified in the UI.
+The second artist, "Beauty therapist", and every client, sale and stock record are fictional.
 
-## Live demo
+## What is in it
 
-Website: https://annorfrancis.github.io/tcs-classic-sculpt/
+**Website** (every page links the concierge and offer banner)
+- Concierge chat ("Ask Zen-Z"): answers prices, hours, location, bridal, gift cards and membership; books from the chat.
+- Booking with a second guest (Him & Her) and a 20% deposit by Mobile Money or card (sample checkout).
+- New pages: `gift-cards.html`, `membership.html` (Zen-Z Circle), `my-booking.html` (reschedule or cancel with the
+  booking reference and last 4 phone digits), `review.html` (4–5 stars go to Google, 1–3 come to the salon privately).
+- Eight Google landing pages, one per service category (`*-labone-accra.html`), with structured data.
 
-Management: https://annorfrancis.github.io/tcs-classic-sculpt/admin/
+**Studio** (`admin/`, 9 original screens + 22 new ones, each opening with a one-line "What this does")
+- Run the day: Today's brief, Sell now (till with part payments), Stylist's day, Client screen.
+- Money: Balances, Cash drawer, Expenses, Online deposits, Gift cards, Invoices.
+- Clients & growth: Client insights, Smart rebooking, Messages (with an AI draft button), Zen-Z Circle, Review booster,
+  Concierge inbox.
+- Reach & competition: Client radar, Competitor watch, Google search, Website editor.
+- Stock & records: Suppliers, Activity log.
+- Deep links work: `admin/#giftcards`, `admin/#radar`, and so on.
 
-Run npm run build:pages after changes to refresh the tracked docs/ deployment. See QUALITY.md for measured checks and limits.
+## Files
 
-## Multi-page upgrade (26 October 2026)
-- Home: controllable photograph slideshow, layered portrait composition, animated glass sculpture, plum/rose sections.
-- Services: 81 source-menu items, category filtering, search and demo booking. The shared data module also retains 10 original demo service IDs for existing records.
-- Gallery: filterable TCS portfolio, salon and separately labelled editorial inspiration.
-- About and Contact: standalone pages with standard navigation, hours, telephone, WhatsApp and map links.
-- Management: larger type and controls; day/month calendar, artist columns, status colours, date navigation, empty-slot booking and appointment management.
-- Source files are edited directly. `experience.css` and `experience.js` provide the new public presentation; `admin/calendar.js` and `admin/upgrade.css` add management upgrades.
-- `ASSETS.md` records additional stock sources. `HANDOFF.md` tracks implementation and remaining verification.
-
-## Third edition (26 October 2026, finished by Claude Code)
-- Cinematic intro: the TCS monogram draws itself, then the plum curtain splits into the hero. Plays once per browser tab, has a Skip button and is skipped for reduced motion.
-- Home: four-photo hero slideshow with progress bars, a live "open now" glass card, a moving services ribbon, four category cards with their own slideshows, a signature menu of six glass price cards over salon photography, a two-row moving photo strip and a glass closing card.
-- Services: 11 categories, each with its own photo slideshow and glass caption beside its price list, plus search and category chips. Home cards link to `services.html#cat-N`.
-- Gallery: editorial masonry with nine more photographs and glass captions. About: glass number band and "The TCS way". Contact: live Google map and today's hours highlighted.
-- Every page: photographic page header with a slideshow, glass navigation with a scroll progress line, scroll reveals, 3D tilt on cards, and a full footer.
-- Studio: photo-and-glass overview banner (next client, this week's takings, closing time), a week of paid history and upcoming bookings (storage key `tcs-studio-demo-v2`), calendar columns that fit on phones, fewer "demo" labels outside checkout.
-- New files: `luxe.css`, `luxe.js`. Photographs added as `assets/lx-*.webp` (see `ASSETS.md`).
-
-- 26 Oct, client photos: the second hero slide is now the salon's own treatment room (4K Google Maps photo, `assets/tcs-room*.webp`). A fifth slide shows her styling floor (the Fresha photo, enlarged and sharpened, `assets/tcs-floor*.webp`). The studio banner uses both. Studio text was enlarged so nothing reads below 12px.
+- `data.js` menu, hours rules and studio sample data. `extras.js` the shared sample data for the new features (one
+  localStorage key, one slice per feature); the website and studio both read it, so website actions appear in the studio.
+- `site.js`, `luxe.js`, `experience.js` the original site behaviour; `site-extras.js/.css` concierge, banner, booking
+  upgrades; `pages.js/.css` the new pages.
+- `admin/features/*.js` one file per studio feature, listed in `admin/features/registry.js`; shared pieces in
+  `admin/features/kit.js`, styles in `admin/features.css`, reading sizes in `admin/readable.css`.
+- `tools/make-pages.cjs` rebuilds the new pages from `about.html` (run it after changing the nav or footer).
+  `tools/smoke-features.mjs` renders every studio screen in Node and reports problems.
+- `ASSETS.md` lists photo sources.

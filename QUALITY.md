@@ -1,5 +1,8 @@
-# TCS quality review
+# Quality review (inherited from the TCS base)
 
+
+> These measurements were recorded on the TCS base build on 26 October 2026. The Zen-Z rebrand keeps the same code and
+> layout, but the Lighthouse and axe checks must be re-run on the Zen-Z build before quoting any score.
 Checked 26 October 2026. Independent sample website and management prototype.
 
 ## Measured mobile results
